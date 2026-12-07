@@ -2,7 +2,7 @@
 
 ## UI / manual
 
-- [ ] `/support` page metadata (title/description/Open Graph) renders via metadata.ts → AC-1
+- [ ] `/support` page metadata (title/description/Open Graph) renders via `generateMetadata` exported from the server `app/support/page.tsx` → AC-1
 - [ ] `/support` page loads with heading "Support — FUEL" → AC-2
 - [ ] Support contact email `info@fuel-us.com` renders as a mailto link → AC-3
 - [ ] FAQ section with at least 3 questions/answers renders → AC-4

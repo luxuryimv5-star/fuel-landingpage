@@ -9,7 +9,7 @@ The FUEL landing page has `/terms` and `/privacy` legal pages but no support pag
 
 ## Options considered
 
-- **Chosen option**: Client Component page at `app/support/page.tsx` with `'use client'`, mailto contact link + typed FAQ section, Framer Motion `whileInView` animation, following the `/terms`/`/privacy` pattern.
+- **Chosen option**: Server Component page at `app/support/page.tsx` exporting `generateMetadata` (title/description/Open Graph) with a static shell (header, mailto contact link, "Return to homepage" link), plus a `'use client'` `SupportContent` component rendering the typed FAQ section with Framer Motion `whileInView` animation, following the `/terms`/`/privacy` pattern.
   - Reason: Matches existing conventions, server-adjacent pattern (static content, metadata, contact link), `'use client'` is explicitly permitted by `code-standards.md` for Framer Motion, static-export compatible.
 - **Rejected option**: Pure Server Component (no `'use client'`).
   - Reason: R5 requires Framer Motion `whileInView`, which is client-side Intersection Observer behavior and cannot run in a pure Server Component.
@@ -34,4 +34,4 @@ The nav bar's `Support` link is handled separately from the `NAV_LINKS` scroll-t
 - `app/privacy/page.tsx` — reference pattern for legal/support pages
 - `app/coming-soon/page.tsx` — reference for `'use client'` + Framer Motion pattern
 - `components/legal-content.ts` — LEGAL_CONTACT_EMAIL = info@fuel-us.com
-- `app/support/metadata.ts` — page-level generateMetadata for /support (Server Component route file; page.tsx itself is 'use client')
+- `app/support/page.tsx` — page-level `generateMetadata` for /support exported from the Server Component route file (page.tsx itself is server-side; animated FAQ lives in `'use client'` `app/support/SupportContent.tsx`)

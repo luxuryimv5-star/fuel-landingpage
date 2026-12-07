@@ -83,7 +83,7 @@ Update this file after every meaningful implementation change.
 - **Phase 17:** `pnpm run lint`, `npx tsc --noEmit`, `pnpm run build` all pass ✅
 - **Phase 16:** Terms & Conditions + Privacy Policy pages — `app/terms/page.tsx` and `app/privacy/page.tsx` built via `components/legal-content.ts` (`TeamMember`-style typed content, `info@fuel-us.com` contact); footer links to `/terms` and `/privacy` added in `components/sections/footer.tsx` ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
 - **Support page spec:** `docs/specs/0001-support-page/{index.md, rationale.md, verify.md}` written and Ruth audit CLEAN (findings F1–F5 resolved); generates `app/support/metadata.ts` + `app/support/page.tsx` ✅
-- **Support page:** `app/support/metadata.ts` (Server Component `generateMetadata`), `app/support/page.tsx` (`'use client'`, Framer Motion `whileInView`, typed FAQ interface, mailto link `info@fuel-us.com`, "Return to homepage" `next/Link`), `components/nav/navbar.tsx` + `components/sections/footer.tsx` Support links, `public/sitemap.xml` entry ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
+- **Support page:** `app/support/page.tsx` (Server Component exporting `generateMetadata` for /support title/description/Open Graph + static shell: header, mailto `info@fuel-us.com` contact box, "Return to homepage" `next/Link`), animated FAQ in `app/support/SupportContent.tsx` (`'use client'`, Framer Motion `whileInView`, typed `FAQItem` interface, fuel color tokens), `components/nav/navbar.tsx` + `components/sections/footer.tsx` Support links, `public/sitemap.xml` entry ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
 
 ## In Progress
 

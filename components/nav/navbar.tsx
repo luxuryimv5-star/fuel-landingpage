@@ -107,6 +107,12 @@ export function Navbar() {
               Download on App Store
             </Button>
           </Link>
+          <Link
+            href="/support"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Support
+          </Link>
           <ThemeToggle />
         </div>
 
@@ -153,6 +159,12 @@ export function Navbar() {
                 <Button variant="outline" className="w-full">
                   Download on App Store
                 </Button>
+              </Link>
+              <Link
+                href="/support"
+                className="block text-sm text-muted-foreground hover:text-foreground py-2 px-4 rounded-lg transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                Support
               </Link>
               <ThemeToggle className="w-full justify-start" />
             </div>

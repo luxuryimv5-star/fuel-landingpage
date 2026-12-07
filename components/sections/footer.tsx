@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "#team", label: "Team" },
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/support", label: "Support" },
 ] as const;
 
 const SOCIAL_LINKS = [

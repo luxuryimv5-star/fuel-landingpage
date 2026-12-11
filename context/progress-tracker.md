@@ -86,12 +86,13 @@ Update this file after every meaningful implementation change.
 - **Support page:** `app/support/page.tsx` (Server Component exporting `generateMetadata` for /support title/description/Open Graph + static shell: header, mailto `info@fuel-us.com` contact box, "Return to homepage" `next/Link`), animated FAQ in `app/support/SupportContent.tsx` (`'use client'`, Framer Motion `whileInView`, typed `FAQItem` interface, fuel color tokens), `components/nav/navbar.tsx` + `components/sections/footer.tsx` Support links, `public/sitemap.xml` entry ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
 
 ## In Progress
-
 - None.
 
 ## Next Up
-
 - None.
+
+- `next.config.ts` — Added `trailingSlash: true` so static export generates `out/<route>/index.html` (e.g. `out/privacy/index.html`, `out/terms/index.html`) instead of flat `out/<route>.html`. Fixes 403 errors on Hostinger when accessing extensionless URLs like `/privacy` or `/terms` — Apache serves `index.html` natively for directory requests, no `.htaccess` rewrite rules needed. Each route keeps its own `index.html` in its own folder; nothing routes to the homepage.
+- `pnpm run lint` passes; `pnpm run build` passes with all routes generating proper `index.html` files.
 
 ## Open Questions
 

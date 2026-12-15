@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { cn } from "cn";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 interface CTAProps {
   readonly sectionId?: string;
@@ -42,11 +42,14 @@ export function CTA({ sectionId = "cta" }: CTAProps) {
           transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: 0.2, ease: "easeOut" }}
           className="flex justify-center"
         >
-          <Link href="/coming-soon">
-            <Button size="lg">
-              Download on App Store <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
+          <a
+            href="https://apps.apple.com/app/fuel-us/id6838975977"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ size: "lg" }))}
+          >
+            Download on App Store <ArrowRight className="ml-2 h-5 w-5" />
+          </a>
         </motion.div>
       </motion.div>
     </section>

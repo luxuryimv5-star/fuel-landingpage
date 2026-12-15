@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { cn } from "cn";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -102,11 +103,14 @@ export function Navbar() {
               </Link>
             );
           })}
-          <Link href="/coming-soon">
-            <Button variant="outline" size="sm">
-              Download on App Store
-            </Button>
-          </Link>
+          <a
+            href="https://apps.apple.com/app/fuel-us/id6838975977"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+          >
+            Download on App Store
+          </a>
           <Link
             href="/support"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -155,11 +159,17 @@ export function Navbar() {
                   </Link>
                 );
               })}
-              <Link href="/coming-soon">
-                <Button variant="outline" className="w-full">
-                  Download on App Store
-                </Button>
-              </Link>
+              <a
+                href="https://apps.apple.com/app/fuel-us/id6838975977"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "w-full"
+                )}
+              >
+                Download on App Store
+              </a>
               <Link
                 href="/support"
                 className="block text-sm text-muted-foreground hover:text-foreground py-2 px-4 rounded-lg transition-colors hover:bg-accent hover:text-accent-foreground"

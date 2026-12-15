@@ -1,10 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 interface HeroProps {
@@ -29,7 +30,7 @@ export function Hero({ sectionId = "hero" }: HeroProps) {
       >
         <div className="flex flex-col gap-4 text-center lg:text-left">
           <span className="inline-flex self-start w-fit items-center gap-2 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground uppercase tracking-wider">
-            Coming Soon to the App Store
+            Available on the App Store
           </span>
           <motion.h1
             id="hero-heading"
@@ -56,11 +57,14 @@ export function Hero({ sectionId = "hero" }: HeroProps) {
             and neighborhood safety scoring in one clean map.
           </motion.p>
           <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <Link href="/coming-soon">
-              <Button size="lg">
-                Download on App Store <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <a
+              href="https://apps.apple.com/app/fuel-us/id6838975977"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
+              Download on App Store <ArrowRight className="ml-2 h-5 w-5" />
+            </a>
             <Link
               href="#how-it-works"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-accent-foreground"

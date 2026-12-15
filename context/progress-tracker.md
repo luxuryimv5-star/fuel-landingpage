@@ -84,6 +84,7 @@ Update this file after every meaningful implementation change.
 - **Phase 16:** Terms & Conditions + Privacy Policy pages — `app/terms/page.tsx` and `app/privacy/page.tsx` built via `components/legal-content.ts` (`TeamMember`-style typed content, `info@fuel-us.com` contact); footer links to `/terms` and `/privacy` added in `components/sections/footer.tsx` ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
 - **Support page spec:** `docs/specs/0001-support-page/{index.md, rationale.md, verify.md}` written and Ruth audit CLEAN (findings F1–F5 resolved); generates `app/support/metadata.ts` + `app/support/page.tsx` ✅
 - **Support page:** `app/support/page.tsx` (Server Component exporting `generateMetadata` for /support title/description/Open Graph + static shell: header, mailto `info@fuel-us.com` contact box, "Return to homepage" `next/Link`), animated FAQ in `app/support/SupportContent.tsx` (`'use client'`, Framer Motion `whileInView`, typed `FAQItem` interface, fuel color tokens), `components/nav/navbar.tsx` + `components/sections/footer.tsx` Support links, `public/sitemap.xml` entry ✅ (complete — `lint`, `tsc --noEmit`, `build` all pass)
+- **App Store launch:** All "Download on App Store" buttons (navbar desktop + mobile, hero, CTA strip) now link directly to `https://apps.apple.com/app/fuel-us/id6838975977` via plain `<a target="_blank" rel="noopener noreferrer">` with `buttonVariants` styling; hero badge updated from "Coming Soon to the App Store" to "Available on the App Store" (`components/nav/navbar.tsx`, `components/sections/hero.tsx`, `components/sections/cta.tsx`) ✅ (`lint`, `tsc --noEmit`, `build` all pass)
 
 ## In Progress
 - None.
@@ -95,8 +96,6 @@ Update this file after every meaningful implementation change.
 - `pnpm run lint` passes; `pnpm run build` passes with all routes generating proper `index.html` files.
 
 ## Open Questions
-
-- Confirm exact app-store URL(s) for download CTAs (Apple App Store link needed — for post-launch)
 - Confirm team member slugs/content to leave as blank stub placeholders
 - FUEL logo asset confirmed at `public/img/logo.png` ✅
 
@@ -111,7 +110,7 @@ Update this file after every meaningful implementation change.
 - SEO: Open Graph + Twitter cards + JSON-LD (Organization, WebSite) + public/robots.txt + public/sitemap.xml
 - `app/sitemap.ts` replaced with static `public/sitemap.xml` (incompatible with `output: "export"`)
 - `app/robots.ts` avoided (Turbopack incompatibility); static `public/robots.txt` used instead
-- "Download on App Store" buttons route to `/coming-soon` until App Store launch (email capture), not external App Store URL
+- "Download on App Store" buttons link directly to the live Apple App Store URL (`https://apps.apple.com/app/fuel-us/id6838975977`) since the app is now in the App Store
 - Static export: `output: "export"` + `images: { unoptimized: true }` (required for `next/Image` in export mode) + `generateStaticParams` on dynamic routes
 
 ## Session Notes
